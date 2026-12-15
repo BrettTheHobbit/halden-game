@@ -1,0 +1,286 @@
+{
+  "_note": "ALL NUMBERS ARE ILLUSTRATIVE ASSUMPTIONS for a fictional client (Halden Microsystems). Ratings are relative 1-5 bars, not real specs. Money is in-game dollars.",
+  "client": {
+    "name": "Halden Microsystems",
+    "product": "H-Series",
+    "lesson": "The fastest chip is rarely the right one: the best chip balances speed, power, cost and accuracy for the job.",
+    "cta_label": "See the H-Series datasheet",
+    "cta_url": "#fictional-datasheet",
+    "game_title": "Keep the Site Running",
+    "tagline": "Fit a chip to every device. Keep your site running and profitable.",
+    "footer": "A game by Halden Microsystems · fictional client, illustrative numbers",
+    "share_text": "I kept Halden's edge-AI site running until week {week} on the site of the day ({date}). Can you last longer?"
+  },
+  "economy": {
+    "starting_budget": 1000,
+    "swap_fee": 60,
+    "max_dark_devices": 4,
+    "install_grace_seconds": 10,
+    "game_over_grace_seconds": 5,
+    "pause_while_choosing": true
+  },
+  "pacing": {
+    "first_week_seconds": 40,
+    "seconds_drop_per_week": 3,
+    "min_week_seconds": 20,
+    "base_arrivals": 4,
+    "arrivals_growth_every_weeks": 3,
+    "max_arrivals": 5,
+    "device_lifetime_weeks": 3,
+    "schedule_weeks": 40
+  },
+  "battery_max_power": 2,
+  "base_power_cap": 20,
+  "chips": [
+    {
+      "id": "titan",
+      "name": "Titan GPU Module",
+      "brand": "generic",
+      "speed": 5,
+      "accuracy": 5,
+      "power": 5,
+      "cost": 400,
+      "blurb": "Fastest and most accurate. Power-hungry and pricey.",
+      "short": "Titan"
+    },
+    {
+      "id": "halden_h",
+      "name": "Halden H-Series",
+      "brand": "client",
+      "speed": 3,
+      "accuracy": 4,
+      "power": 2,
+      "cost": 140,
+      "blurb": "Balanced: runs vision AI at low power and mid cost.",
+      "short": "H-Series"
+    },
+    {
+      "id": "pico",
+      "name": "Pico Microcontroller",
+      "brand": "generic",
+      "speed": 1,
+      "accuracy": 2,
+      "power": 1,
+      "cost": 20,
+      "blurb": "Tiny, cheap, sips power. Too weak for most vision AI.",
+      "short": "Pico"
+    }
+  ],
+  "device_types": [
+    {
+      "id": "vibration",
+      "name": "Vibration sensor",
+      "camera": false,
+      "battery": true,
+      "speed": 1,
+      "accuracy": 1,
+      "weekly_value": 30,
+      "icon": "📳",
+      "short": "Vibration",
+      "spawn_weight": 1.5
+    },
+    {
+      "id": "parking",
+      "name": "Parking sensor",
+      "camera": false,
+      "battery": true,
+      "speed": 1,
+      "accuracy": 2,
+      "weekly_value": 30,
+      "icon": "🅿️",
+      "short": "Parking",
+      "spawn_weight": 1.5
+    },
+    {
+      "id": "occupancy_cam",
+      "name": "Room-occupancy camera",
+      "camera": true,
+      "battery": true,
+      "speed": 1,
+      "accuracy": 2,
+      "weekly_value": 50,
+      "icon": "🚪",
+      "short": "Occupancy",
+      "spawn_weight": 1
+    },
+    {
+      "id": "shelf_cam",
+      "name": "Shelf-stock camera",
+      "camera": true,
+      "battery": true,
+      "speed": 2,
+      "accuracy": 3,
+      "weekly_value": 70,
+      "icon": "🛒",
+      "short": "Shelf cam",
+      "spawn_weight": 2
+    },
+    {
+      "id": "counter_cam",
+      "name": "People-counting camera",
+      "camera": true,
+      "battery": true,
+      "speed": 2,
+      "accuracy": 3,
+      "weekly_value": 70,
+      "icon": "🚶",
+      "short": "Counter cam",
+      "spawn_weight": 2
+    },
+    {
+      "id": "scanner",
+      "name": "Handheld barcode scanner",
+      "camera": false,
+      "battery": true,
+      "speed": 3,
+      "accuracy": 3,
+      "weekly_value": 80,
+      "icon": "📟",
+      "short": "Scanner",
+      "spawn_weight": 1.5
+    },
+    {
+      "id": "security_cam",
+      "name": "Security camera",
+      "camera": true,
+      "battery": false,
+      "speed": 2,
+      "accuracy": 3,
+      "weekly_value": 70,
+      "icon": "📹",
+      "short": "Security cam",
+      "spawn_weight": 2
+    },
+    {
+      "id": "defect_cam",
+      "name": "Defect-inspection camera",
+      "camera": true,
+      "battery": false,
+      "speed": 3,
+      "accuracy": 3,
+      "weekly_value": 90,
+      "icon": "🔍",
+      "short": "Defect cam",
+      "spawn_weight": 2
+    },
+    {
+      "id": "bottling",
+      "name": "High-speed bottling inspector",
+      "camera": true,
+      "battery": false,
+      "speed": 5,
+      "accuracy": 4,
+      "weekly_value": 160,
+      "icon": "🍾",
+      "short": "Bottling",
+      "spawn_weight": 1
+    },
+    {
+      "id": "robot",
+      "name": "Warehouse robot",
+      "camera": false,
+      "battery": false,
+      "speed": 5,
+      "accuracy": 4,
+      "weekly_value": 160,
+      "icon": "🤖",
+      "short": "Robot",
+      "spawn_weight": 1
+    }
+  ],
+  "reason_labels": {
+    "no_chip": "No chip!",
+    "too_slow": "Too slow",
+    "misses_detections": "Missing detections",
+    "battery_dies": "Battery dead",
+    "power_cap": "Breaker tripped",
+    "nothing_fits": "No chip fits"
+  },
+  "intro_weeks": [
+    {
+      "week": 1,
+      "banner": "Your site opens. Fit a chip to each new device. Watch your budget.",
+      "arrivals": [
+        "security_cam",
+        "defect_cam",
+        "robot"
+      ],
+      "constraints": []
+    },
+    {
+      "week": 2,
+      "banner": "Wireless devices arrive. Power-hungry chips drain their batteries.",
+      "arrivals": [
+        "shelf_cam",
+        "vibration",
+        "scanner",
+        "occupancy_cam"
+      ],
+      "constraints": [
+        "battery"
+      ]
+    },
+    {
+      "week": 3,
+      "banner": "The plugged-in zone now has a shared power cap. From next week, anything can happen.",
+      "arrivals": [
+        "bottling",
+        "security_cam",
+        "parking",
+        "occupancy_cam"
+      ],
+      "constraints": [
+        "battery",
+        "power_cap"
+      ]
+    }
+  ],
+  "modifiers": {
+    "start_week": 4,
+    "two_per_week_from": 7,
+    "model_update_at_least_every": 3,
+    "pool": [
+      {
+        "id": "model_update",
+        "icon": "🧠",
+        "label": "Model v{level}",
+        "weight": 1.5,
+        "banner": "Model update: new cameras must run a bigger AI model (+1 accuracy, stacks)."
+      },
+      {
+        "id": "heat_wave",
+        "icon": "🔥",
+        "label": "Heat wave",
+        "weight": 2,
+        "cap_delta": -4,
+        "banner": "Heat wave: the plugged-in power cap drops by 4 this week."
+      },
+      {
+        "id": "chip_shortage",
+        "icon": "📦",
+        "label": "No {chip}",
+        "weight": 2,
+        "targets_chip": true,
+        "banner": "Chip shortage: no new {chip} chips this week."
+      },
+      {
+        "id": "price_spike",
+        "icon": "💲",
+        "label": "{chip} +50%",
+        "weight": 2,
+        "targets_chip": true,
+        "price_multiplier": 1.5,
+        "banner": "Price spike: {chip} costs 50% more this week."
+      },
+      {
+        "id": "rush_order",
+        "icon": "🚚",
+        "label": "Rush order",
+        "weight": 2,
+        "extra_arrivals": 2,
+        "banner": "Rush order: 2 extra devices arrive this week."
+      }
+    ],
+    "model_update_min_gap": 2
+  }
+}

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Loading…</title>
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    --bg: #f4f5f7; --panel: #fff; --ink: #1b1f24; --muted: #66707a;
+    --ok: #1f9d55; --ok-bg: #e8f6ee; --warn: #c98a00; --warn-bg: #fff6dc;
+    --bad: #d64545; --bad-bg: #fdeaea; --client: #2b59c3;
+    --radius: 10px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg); color: var(--ink);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .wrap { max-width: 520px; margin: 0 auto; padding: 10px 12px 24px; }
+  button { font: inherit; color: inherit; }
+  [hidden] { display: none !important; }
+
+  /* start + end screens */
+  .card { background: var(--panel); border-radius: var(--radius); padding: 24px 20px; margin-top: 12vh; text-align: center; }
+  .card h1 { margin: 0 0 8px; font-size: 1.6rem; }
+  .card p { color: var(--muted); margin: 0 0 20px; }
+  .primary { background: var(--client); color: #fff; border: 0; border-radius: 999px; padding: 12px 28px; font-weight: 600; cursor: pointer; }
+  .footer { color: var(--muted); font-size: .75rem; text-align: center; margin-top: 16px; }
+
+  /* HUD */
+  .hud { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: .85rem; font-weight: 600; }
+  .hud .grow { flex: 1; }
+  .clock { height: 4px; background: #dde1e6; border-radius: 2px; overflow: hidden; margin: 6px 0; }
+  .clock div { height: 100%; background: var(--client); width: 0; }
+  .pill { padding: 2px 8px; border-radius: 999px; background: #e6e9ee; }
+  .pill.danger { background: var(--bad); color: #fff; }
+  #pause-btn { border: 0; background: #e6e9ee; border-radius: 999px; width: 30px; height: 26px; cursor: pointer; }
+  #paused-note { font-size: .75rem; color: var(--muted); text-align: center; }
+
+  .banner { background: var(--panel); border-left: 4px solid var(--client); border-radius: 6px; padding: 8px 10px; font-size: .85rem; margin: 6px 0; }
+  .banner.flash { animation: flash 1.2s ease-out; }
+  @keyframes flash { from { background: #dfe8fb; } to { background: var(--panel); } }
+
+  /* conveyor */
+  .belt { position: relative; height: 34px; border-radius: 6px; margin: 6px 0 2px;
+          background: repeating-linear-gradient(90deg, #cfd5dc 0 14px, #c3cad2 14px 28px); }
+  #belt-item { position: absolute; top: 3px; font-size: 22px; transition: left .25s linear; }
+  #belt-label { font-size: .75rem; color: var(--muted); }
+
+  /* site */
+  .zone-title { font-size: .75rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 10px 0 4px; }
+  .zone { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; min-height: 40px; }
+  .empty { grid-column: 1 / -1; color: var(--muted); font-size: .8rem; margin: 6px 0; }
+  .tile { display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 6px 2px;
+          border-radius: 8px; border: 2px solid transparent; background: var(--panel); cursor: pointer;
+          font-size: .68rem; line-height: 1.2; min-height: 84px; animation: pop .25s ease-out; }
+  @keyframes pop { from { transform: scale(.6); opacity: 0; } }
+  .tile .icon { font-size: 1.3rem; }
+  .tile .name { font-weight: 600; }
+  .tile .needs span { margin: 0 1px; }
+  .tile .chip { color: var(--muted); }
+  .tile .status { font-weight: 700; }
+  .tile.ok { border-color: var(--ok); background: var(--ok-bg); }
+  .tile.ok .status { color: var(--ok); }
+  .tile.waiting { border-color: var(--warn); background: var(--warn-bg); animation: pop .25s ease-out, pulse 1.2s infinite; }
+  .tile.waiting .status { color: var(--warn); }
+  .tile.dark { border-color: var(--bad); background: var(--bad-bg); }
+  .tile.dark .status { color: var(--bad); }
+  @keyframes pulse { 50% { box-shadow: 0 0 0 3px rgba(201,138,0,.25); } }
+  .bumped { color: var(--bad); font-weight: 700; }
+
+  /* chip picker (bottom sheet) */
+  .sheet-bg { position: fixed; inset: 0; background: rgba(0,0,0,.35); display: flex; align-items: flex-end; justify-content: center; z-index: 10; }
+  .sheet { background: var(--panel); width: 100%; max-width: 520px; border-radius: 14px 14px 0 0; padding: 14px 14px calc(14px + env(safe-area-inset-bottom)); }
+  #picker-device { font-size: .95rem; margin-bottom: 8px; }
+  #picker-device .needs { margin-left: 6px; }
+  .hint { font-size: .75rem; color: var(--muted); margin-top: 2px; }
+  .chip-row { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; width: 100%; text-align: left;
+              border: 2px solid #e1e5ea; border-radius: 10px; background: #fff; padding: 8px 10px; margin-top: 6px; cursor: pointer; }
+  .chip-row:hover:not(:disabled) { border-color: var(--client); }
+  .chip-row:disabled { opacity: .45; cursor: not-allowed; }
+  .chip-name { font-weight: 600; }
+  .chip-price { grid-row: 1 / 3; grid-column: 2; align-self: center; font-weight: 700; }
+  .chip-stats { display: flex; flex-wrap: wrap; gap: 2px 10px; font-size: .72rem; color: var(--muted); }
+  .bars { display: inline-flex; gap: 2px; vertical-align: middle; margin-left: 3px; }
+  .bars i { width: 7px; height: 9px; border-radius: 1px; background: #e1e5ea; }
+  .bars i.on { background: var(--ink); }
+  #picker-cancel { margin-top: 10px; width: 100%; border: 0; background: none; color: var(--muted); padding: 8px; cursor: pointer; }
+
+  /* end */
+  .stats { display: flex; justify-content: center; gap: 24px; margin: 12px 0; }
+  .stats strong { display: block; font-size: 1.4rem; }
+  .stats span { font-size: .75rem; color: var(--muted); }
+  #end-breaks { list-style: none; padding: 0; margin: 0 0 12px; font-size: .85rem; }
+  #end-lesson { color: var(--ink); font-weight: 600; }
+  #end-cta { display: block; margin: 0 0 16px; color: var(--client); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <section id="screen-start" hidden>
+    <div class="card">
+      <h1 id="title"></h1>
+      <p id="tagline"></p>
+      <button id="start-btn" class="primary">Start</button>
+    </div>
+    <div class="footer"></div>
+  </section>
+
+  <section id="screen-game" hidden>
+    <div class="hud">
+      <span id="hud-week"></span>
+      <span class="grow"></span>
+      <span id="hud-budget" class="pill"></span>
+      <span id="hud-dark" class="pill"></span>
+      <button id="pause-btn" aria-label="Pause or resume"></button>
+    </div>
+    <div class="clock"><div id="hud-clock"></div></div>
+    <div id="hud-power" class="pill" hidden></div>
+    <div id="paused-note" hidden>Paused</div>
+    <div id="banner" class="banner"></div>
+
+    <div class="belt"><span id="belt-item" hidden></span></div>
+    <div id="belt-label"></div>
+
+    <div id="site">
+      <div class="zone-title">Plugged-in zone</div>
+      <div id="zone-plugged" class="zone"></div>
+      <div class="zone-title">Wireless zone (battery)</div>
+      <div id="zone-wireless" class="zone"></div>
+    </div>
+    <div class="footer"></div>
+  </section>
+
+  <section id="screen-end" hidden>
+    <div class="card">
+      <h1 id="end-title"></h1>
+      <div class="stats">
+        <div><strong id="end-profit"></strong><span>profit</span></div>
+        <div><strong id="end-running"></strong><span>devices running</span></div>
+      </div>
+      <p>Where things broke:</p>
+      <ul id="end-breaks"></ul>
+      <p id="end-lesson"></p>
+      <a id="end-cta" href="#"></a>
+      <button id="again-btn" class="primary">Play again</button>
+    </div>
+    <div class="footer"></div>
+  </section>
+
+</div>
+
+<div id="picker" class="sheet-bg" hidden>
+  <div class="sheet" role="dialog" aria-label="Choose a chip">
+    <div id="picker-device"></div>
+    <div id="picker-chips"></div>
+    <button id="picker-cancel">Cancel</button>
+  </div>
+</div>
+
+<script src="rules.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
